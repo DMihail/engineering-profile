@@ -14,7 +14,7 @@ const allowedDevOrigins = (process.env.ALLOWED_DEV_ORIGINS ?? "")
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   reactCompiler: true,
-  // Next.js 16.4 Cache Components model (partialPrefetching is part of the recommended pair).
+  // Next.js 16.5 Cache Components model (partialPrefetching is part of the recommended pair).
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,

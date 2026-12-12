@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle, Loader2, Send } from "lucide-react";
+import { CircleCheck, Loader2, Send } from "lucide-react";
 import { useFormStatus } from "react-dom";
 import { UI_LABELS } from "@/lib/content/ui-labels";
 
@@ -22,7 +22,7 @@ export function ContactSubmitButton({ success }: ContactSubmitButtonProps) {
     >
       {success ? (
         <>
-          <CheckCircle size={15} aria-hidden /> {UI_LABELS.submit.sent}
+          <CircleCheck size={15} aria-hidden /> {UI_LABELS.submit.sent}
         </>
       ) : pending ? (
         <>

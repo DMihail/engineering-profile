@@ -1,5 +1,7 @@
 /** Shared jsdom shims for interactive UI tests. */
 
+import "@testing-library/jest-dom";
+
 if (typeof window !== "undefined") {
   Object.defineProperty(window, "matchMedia", {
     writable: true,

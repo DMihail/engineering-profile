@@ -1,5 +1,4 @@
 import { render, screen } from "@testing-library/react";
-import "@testing-library/jest-dom";
 import { CaseStudiesSection } from "@/components/sections/case-studies-section";
 import { projectFragmentId } from "@/lib/content/seo";
 

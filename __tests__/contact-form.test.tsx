@@ -1,7 +1,6 @@
 import React from "react";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import "@testing-library/jest-dom";
 import { ContactSection } from "@/components/sections/contact-section";
 
 jest.mock("@/lib/content/portfolio/social-links", () => ({
