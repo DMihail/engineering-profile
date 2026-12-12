@@ -1,5 +1,4 @@
 import { render, screen, within } from "@testing-library/react";
-import "@testing-library/jest-dom";
 import { HeroSection } from "@/components/sections/hero-section";
 import { HERO_CTA } from "@/lib/content/hero";
 import { UI_LABELS } from "@/lib/content/ui-labels";
