@@ -6,6 +6,7 @@ import { PrivacyPolicyDocument } from "@/components/legal/privacy-policy-documen
 import { ResumeDocument } from "@/components/resume/resume-document";
 import { ResumeToolbar } from "@/components/resume/resume-toolbar";
 import { Footer } from "@/components/layout/footer";
+import { SkipLink } from "@/components/layout/skip-link";
 
 expect.extend(toHaveNoViolations);
 
@@ -47,6 +48,18 @@ describe("accessibility smoke (axe)", () => {
 
   it("footer has no serious violations", async () => {
     const { container } = render(<Footer />);
+    expect(await axe(container, axeOptions)).toHaveNoViolations();
+  });
+
+  it("skip link has no serious violations", async () => {
+    const { container } = render(
+      <>
+        <SkipLink />
+        <main id="main-content" tabIndex={-1}>
+          Content
+        </main>
+      </>,
+    );
     expect(await axe(container, axeOptions)).toHaveNoViolations();
   });
 });

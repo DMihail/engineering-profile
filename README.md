@@ -230,7 +230,7 @@ Built for **Vercel**:
 
 ```bash
 npm test
-npm run test:e2e   # Playwright smoke (theme toggle, contrast light/dark, hero CTAs)
+npm run test:e2e   # Playwright smoke (skip link, theme toggle, contrast light/dark, hero CTAs)
 ```
 
 Install browsers once: `npx playwright install chromium`.
