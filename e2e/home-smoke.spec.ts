@@ -2,6 +2,18 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 test.describe("homepage smoke", () => {
+  test("skip link focuses main content", async ({ page }) => {
+    await page.goto("/");
+    await page.keyboard.press("Tab");
+
+    const skip = page.getByRole("link", { name: /skip to main content/i });
+    await expect(skip).toBeFocused();
+    await expect(skip).toHaveAttribute("href", "#main-content");
+
+    await skip.press("Enter");
+    await expect(page.locator("#main-content")).toBeFocused();
+  });
+
   test("theme toggle cycles resolved color scheme", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "dark" });
     await page.addInitScript(() => {
